@@ -1,0 +1,123 @@
+/* Shared CivicFix page treatments. Palette values live in globals.css. */
+body { caret-color: var(--primary); }
+* { scrollbar-color: var(--line-strong) var(--background); scrollbar-width: thin; }
+a { text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.auth-shell {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 15% 18%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 46%),
+    radial-gradient(circle at 86% 82%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 48%);
+}
+.auth-shell main::before { content: none; }
+.workspace {
+  background-image:
+    radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 42%),
+    radial-gradient(circle at 12% 90%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 45%);
+}
+.workspace-sidebar {
+  --surface: #133E30;
+  --card: #133E30;
+  --muted: #245844;
+  --surface-muted: #245844;
+  --foreground: #FFF9E9;
+  --text: #FFF9E9;
+  --card-foreground: #FFF9E9;
+  --text-muted: #C9D6C1;
+  --muted-foreground: #C9D6C1;
+  --primary: #BCD8AD;
+  --border: #48634D;
+  --line: #48634D;
+  background: var(--surface);
+  color: var(--text);
+}
+.workspace-sidebar .micro-label { color: var(--text-muted); }
+.workspace-sidebar nav a { color: var(--text-muted); min-height: 44px; }
+.workspace-sidebar nav a:hover { background: var(--muted); color: var(--text); }
+.workspace-sidebar nav a[aria-current="page"] { background: #D9FA89; color: #133E30; }
+.workspace-sidebar nav a > div.absolute { background: transparent; border: none; }
+.workspace-sidebar nav a svg { color: currentColor; }
+.workspace main { padding-top: clamp(1.5rem, 4vw, 3rem); }
+.workspace main h1 { font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+.workspace table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.workspace table thead { background: var(--surface-muted); }
+.workspace table th { padding-block: .875rem; text-transform: none; letter-spacing: 0; }
+.workspace table tbody tr:focus-within { background: var(--muted); }
+.workspace table tbody tr:last-child td { border-bottom: 0; }
+.emerald-panel { background: var(--emerald-gradient); color: white; }
+.emerald-panel :focus-visible { outline-color: white; }
+.landing-hero h1 { letter-spacing: -.035em; line-height: .99; }
+.neighborhood-art { background: #e9e6d7; color: #263b31; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.frosted-panel,
+.glass-card,
+.glass {
+  --glass-base: var(--surface);
+  --glass-opacity: 78%;
+  --glass-blur: 16px;
+  background-color: var(--glass-base);
+  border-color: color-mix(in srgb, var(--line) 82%, rgb(255 255 255 / 60%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), var(--shadow-rest);
+}
+.dark .frosted-panel,
+.dark .glass-card,
+.dark .glass {
+  border-color: color-mix(in srgb, var(--line) 75%, rgb(255 255 255 / 14%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%), var(--shadow-rest);
+}
+
+.glass-overlay {
+  --glass-base: var(--surface);
+  --glass-opacity: 84%;
+  --glass-blur: 22px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 72%), var(--shadow-floating);
+}
+.dark .glass-overlay {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), var(--shadow-floating);
+}
+
+.map-caption {
+  --glass-base: #fffaf0;
+  --glass-opacity: 68%;
+  --glass-blur: 18px;
+  color: #20382a;
+  border-color: rgb(255 255 255 / 76%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 78%), 0 8px 24px rgb(29 50 38 / 14%);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (background-color: color-mix(in srgb, white, transparent)) {
+  .frosted-panel,
+  .glass-card,
+  .glass {
+    background-color: color-mix(in srgb, var(--glass-base) var(--glass-opacity), transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur, 16px)) saturate(140%);
+  }
+  .leaflet-popup-content-wrapper {
+    background-color: color-mix(in srgb, var(--surface) 84%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid color-mix(in srgb, var(--line) 75%, rgb(255 255 255 / 55%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 60%), 0 10px 28px rgb(0 0 0 / 16%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .frosted-panel,
+  .glass-card,
+  .glass,
+  .glass-overlay {
+    background-color: var(--glass-base);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .leaflet-popup-content-wrapper {
+    background-color: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
