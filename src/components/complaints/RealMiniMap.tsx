@@ -85,6 +85,7 @@ export default function RealMiniMap({
         zoom={15}
         scrollWheelZoom={false}
         dragging={true}
+        attributionControl={false}
         className="w-full h-full z-0"
       >
         <TileLayer

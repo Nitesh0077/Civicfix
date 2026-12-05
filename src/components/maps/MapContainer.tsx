@@ -77,6 +77,7 @@ export function MapContainer({
         center={[centerLat, centerLng]}
         zoom={zoom}
         scrollWheelZoom={false}
+        attributionControl={false}
         className="w-full h-full z-0"
       >
         <TileLayer

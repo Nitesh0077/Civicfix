@@ -229,6 +229,7 @@ export function RealCommunityMap({
         center={defaultCenter}
         zoom={issues.length > 0 ? 13 : DEFAULT_MAP_ZOOM}
         scrollWheelZoom={true}
+        attributionControl={false}
         className="w-full h-full z-0"
       >
         <TileLayer
